@@ -43,7 +43,8 @@ button{font:inherit;color:inherit}
 .grid .f{stroke:rgba(255,255,255,.045)}
 .grid .m{stroke:rgba(255,255,255,.32)}
 .grid .k{stroke:rgba(255,255,255,.16)}
-.grid .s{stroke:rgba(228,232,255,.38);stroke-width:1.1;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 2px rgba(180,192,255,.3))}
+.sparks{will-change:transform;contain:strict}
+.grid .s{stroke:rgba(228,232,255,.4);stroke-width:1.1;stroke-linecap:round;opacity:0}
 
 /* wordmark: caps exactly as tall as the HH mark */
 .mark{--ws:clamp(17px,1.9vw,24px);position:relative;z-index:6;justify-self:center;display:flex;align-items:center;gap:calc(var(--ws)*.6);
@@ -59,7 +60,8 @@ h1 .w{display:inline-block;padding-bottom:.06em;opacity:0;filter:blur(12px);tran
   transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*70ms)}
 h1 .serif{font:400 1.14em/0.9 "Instrument Serif",Georgia,"Times New Roman",serif;letter-spacing:-.01em;padding:0 .04em}
 h1 .serif em{font-style:italic}
-.reg{font-size:.42em;letter-spacing:0;vertical-align:top;position:relative;top:-.15em;margin-left:.12em}
+.mark span{position:relative}
+.reg{position:absolute;left:100%;top:-.1em;margin-left:.02em;font-size:.42em;letter-spacing:0;line-height:1}   /* hangs, so the letters stay centred */
 .s-title h1 .w{opacity:1;filter:blur(0);transform:none}
 
 .stage{position:relative;width:var(--frame);height:var(--frame);flex:none}
@@ -67,11 +69,9 @@ h1 .serif em{font-style:italic}
 .gh{position:absolute;left:50%;height:1px;width:min(1510px,calc(100vw - 40px));margin-left:calc(min(1510px,calc(100vw - 40px))/-2);
   background:linear-gradient(90deg,transparent,var(--guide) 14%,var(--guide) 86%,transparent);transform:scaleX(0);transition:transform 1.3s var(--ease)}
 .gh.t{top:-.5px}.gh.b{bottom:-.5px}
-.gh::after{content:"";position:absolute;top:-1px;left:0;width:240px;height:3px;margin-left:-120px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(190,198,255,.35) 45%,transparent);
-  transform:translateX(var(--gx,-400px));opacity:var(--go,0)}
-.gh::before{content:"";position:absolute;top:-24px;left:0;width:90px;height:49px;margin-left:-45px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(200,206,255,.16),transparent);transform:translateX(var(--gx,-400px));opacity:var(--go,0)}
+.gh b{position:absolute;left:0;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate3d(-400px,0,0)}
+.gh .gl{top:-1px;width:240px;height:3px;margin-left:-120px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(190,198,255,.35) 45%,transparent)}
+.gh .ha{top:-24px;width:90px;height:49px;margin-left:-45px;background:radial-gradient(closest-side,rgba(200,206,255,.16),transparent)}
 .gv{position:absolute;top:-100vh;bottom:-100vh;width:1px;background:linear-gradient(180deg,transparent,var(--guide) 25%,var(--guide) 75%,transparent);
   transform:scaleY(0);transition:transform 1.5s var(--ease)}
 .gv.l{left:-.5px}.gv.r{right:-.5px}
@@ -85,7 +85,7 @@ h1 .serif em{font-style:italic}
 .frame canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .45s ease}
 .lines path{fill:none;stroke:#8c8c8c;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.75;vector-effect:non-scaling-stroke}
-.lines.out{opacity:0}
+.lines.out{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .no-gl .lines{opacity:1!important}
 .no-gl .lines path{stroke:#d8d8d8;opacity:.9}
 
@@ -125,6 +125,7 @@ h1 .serif em{font-style:italic}
 
 /* reveal of the chrome-free UI */
 .ui{opacity:0;transform:translateY(8px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.ui,h1{will-change:transform}   /* stay on a stable layer so text never re-rasterises mid-animation */
 .s-ui .ui{opacity:1;transform:none}
 .s-ui .ui.d2{transition-delay:.15s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -142,8 +143,8 @@ h1 .serif em{font-style:italic}
 <body>
 <div class="page" id="page">
   <svg class="grid" id="grid" aria-hidden="true"></svg>
+  <svg class="grid sparks" id="sparks" aria-hidden="true"></svg>
   <header class="mark ui" aria-label="Hyfen Studio">
-    <svg viewBox="0 0 360 293" aria-hidden="true"><use href="#hh"/></svg>
     <span>Hyfen Studio<sup class="reg">®</sup></span>
   </header>
 
@@ -152,7 +153,7 @@ h1 .serif em{font-style:italic}
 
     <div class="stage" id="stage">
       <div class="guides" aria-hidden="true">
-        <i class="gv l"></i><i class="gv r"></i><i class="gh t"></i><i class="gh b"></i>
+        <i class="gv l"></i><i class="gv r"></i><i class="gh t"><b class="gl"></b><b class="ha"></b></i><i class="gh b"><b class="gl"></b><b class="ha"></b></i>
         <i class="hd" style="left:0;top:0"></i><i class="hd" style="left:100%;top:0"></i>
         <i class="hd" style="left:0;top:100%"></i><i class="hd" style="left:100%;top:100%"></i>
         <i class="hd" style="left:calc(50% - min(755px,50vw - 20px));top:0"></i><i class="hd" style="left:calc(50% + min(755px,50vw - 20px));top:0"></i>
@@ -380,6 +381,7 @@ let chromeT0 = 0, pageT0 = 0, introDone = false, sweepT0 = Infinity;
 const SWEEP = { every: 4000, dur: 2400 };   // a light pass every 4 s, 2.4 s to cross
 const stage = $('#stage'), ghEl = document.querySelector('.gh.t');
 let span = 1400, fw = 380, glintShown = false, lastPass = -1;
+const guideGlints = [...document.querySelectorAll('.gh b')];
 function measure(){ span = ghEl.offsetWidth || 1400; fw = canvas.clientWidth || 380; }
 addEventListener('resize', measure);
 const T = { reveal:1850, revealDur:420, frame:2400, corner:2650, cornerDur:650, title:2850, ui:3300 };
@@ -438,10 +440,10 @@ function frame(now){
       const u = 1 - 2*k, x = .6*u*u*u + .4*u;          // right → left, slower through the emblem
       const xpx = x*span/2;
       sweep = xpx/(fw/2);
-      stage.style.setProperty('--gx', (span/2 + xpx).toFixed(1)+'px');
-      stage.style.setProperty('--go', Math.sqrt(Math.sin(Math.PI*k)).toFixed(3));
+      const tf = `translate3d(${(span/2 + xpx).toFixed(1)}px,0,0)`, op = Math.sqrt(Math.sin(Math.PI*k)).toFixed(3);
+      for(const el of guideGlints){ el.style.transform = tf; el.style.opacity = op; }
       glintShown = true;
-    } else if(glintShown){ stage.style.setProperty('--go', 0); glintShown = false; }
+    } else if(glintShown){ for(const el of guideGlints) el.style.opacity = 0; glintShown = false; }
   }
   gl.uniform1f(U.uSweep,sweep); gl.uniform1f(U.uT, reduce ? 0 : t);
   gl.uniform1f(U.uEnv,S.env); gl.uniform2f(U.uRot,S.rx,S.ry); gl.uniform2f(U.uPtr,S.px,S.py);
@@ -476,8 +478,8 @@ $('#links').addEventListener('click', e=>{
 });
 
 /* ───────── construction grid ───────── */
-const gridEl = $('#grid'), pageEl = $('#page');
-let gridBuilt = false;
+const gridEl = $('#grid'), sparkEl = $('#sparks'), pageEl = $('#page');
+let gridBuilt = false, sparkLens = [];
 function buildGrid(animate){
   const pr = pageEl.getBoundingClientRect(), sr = stage.getBoundingClientRect();
   const tr = $('#title').getBoundingClientRect(), br = $('#bottom').getBoundingClientRect();
@@ -499,10 +501,13 @@ function buildGrid(animate){
   out.push(`<path class="k" d="M${r1(cx+g-22)} ${r1(top)}V${r1(top+22)}M${r1(cx-g+22)} ${r1(bot)}V${r1(bot-22)}"/>`);
   const sparks = out.filter(t => / class="[^"]*\bp\b/.test(t)).map(t => t.replace(/ class="[^"]*"/,' class="s"'));
   gridEl.setAttribute('viewBox', `0 0 ${r1(W)} ${r1(H)}`);
-  gridEl.innerHTML = out.join('') + sparks.join('');
+  sparkEl.setAttribute('viewBox', `0 0 ${r1(W)} ${r1(H)}`);
+  gridEl.innerHTML = out.join('');
+  sparkEl.innerHTML = sparks.join('');
+  sparkLens = [...sparkEl.children].map(el => { try{ return el.getTotalLength(); }catch(e){ return 1000; } });
   gridBuilt = true;
   if(!animate) return;
-  [...gridEl.children].filter(el=>!el.classList.contains('s')).forEach((el,i)=>{
+  [...gridEl.children].forEach((el,i)=>{
     let len = 1000; try{ len = el.getTotalLength(); }catch(e){}
     el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
     el.getBoundingClientRect();
@@ -512,9 +517,9 @@ function buildGrid(animate){
 }
 function sparkGrid(){
   if(!gridBuilt || reduce || !Element.prototype.animate) return;
-  const W = gridEl.viewBox.baseVal ? gridEl.viewBox.baseVal.width : 1400;
-  gridEl.querySelectorAll('.s').forEach((el,i)=>{
-    let len = 1000; try{ len = el.getTotalLength(); }catch(e){}
+  const W = sparkEl.viewBox.baseVal ? sparkEl.viewBox.baseVal.width : 1400;
+  [...sparkEl.children].forEach((el,i)=>{
+    const len = sparkLens[i] || 1000;
     const dash = 70 + (i%3)*30;
     el.style.strokeDasharray = `${dash} ${len + dash}`;
     const dur = Math.min(3400, 1500 + len/W*900), delay = (i*137)%420;
