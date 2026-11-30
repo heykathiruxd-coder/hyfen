@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyfen Studio — Variant B</title>
+<meta name="description" content="Hyfen is an experimental creative studio for emergent tech.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -50 440 393'%3E%3Crect x='-40' y='-50' width='440' height='393' rx='60' fill='%23000'/%3E%3Cpath fill='%23fff' d='M0.5 0.8 1.0 6.5 2.0 7.5 6.8 9.0 12.0 12.0 17.8 18.0 21.0 25.5 22.2 34.5 22.0 259.8 20.0 269.0 15.8 276.5 10.5 281.0 3.0 284.0 0.8 285.5 0.5 291.0 1.2 292.2 86.2 292.5 87.2 292.0 87.8 288.5 87.2 285.2 77.5 281.0 71.8 276.0 68.8 271.2 66.2 263.5 65.5 250.0 65.5 210.2 67.2 197.0 70.5 185.8 77.5 170.8 83.0 162.5 89.8 154.2 103.2 141.8 116.5 133.0 129.5 126.8 143.2 121.8 157.2 118.8 158.8 118.8 159.5 119.5 159.5 257.8 157.8 267.5 155.2 273.2 153.8 275.5 148.2 280.5 138.0 285.0 137.5 286.0 137.5 290.2 138.2 292.2 223.0 292.5 224.2 291.5 224.0 285.2 214.0 280.8 210.8 278.2 207.8 274.8 205.0 269.8 202.8 260.5 202.8 120.2 203.5 119.2 212.5 120.8 225.8 124.8 241.0 131.8 250.0 137.0 256.2 141.5 266.2 150.0 276.5 161.5 284.0 173.0 289.2 184.0 292.5 194.5 294.5 206.0 294.5 260.5 292.5 269.0 290.0 274.0 284.0 280.2 273.2 285.2 272.8 286.2 273.0 291.8 274.2 292.5 357.0 292.5 359.2 291.5 359.0 285.5 348.0 280.0 344.2 276.5 341.8 273.0 339.8 268.5 338.0 258.0 338.0 32.2 339.8 22.8 342.0 18.0 346.2 13.2 349.5 10.8 352.8 9.0 357.2 7.8 359.5 5.2 359.5 1.8 358.5 -0.2 276.0 -0.5 273.8 -0.2 272.8 0.8 272.8 5.5 274.5 7.5 277.5 8.2 283.5 11.2 290.0 17.5 292.5 22.2 294.5 30.5 294.8 136.2 294.0 137.2 282.2 129.2 273.5 124.2 254.2 116.0 242.0 112.0 229.2 109.0 213.2 106.0 203.5 105.0 202.8 104.2 203.0 29.0 204.8 22.5 209.0 15.5 214.5 10.8 224.0 6.2 224.2 0.8 223.0 -0.5 139.8 -0.5 138.0 0.0 137.5 1.2 138.0 6.5 140.0 7.8 145.0 9.2 151.0 13.2 155.5 18.5 158.5 26.5 159.5 33.2 159.2 104.5 157.8 105.2 149.2 105.8 135.0 108.0 110.5 114.0 95.0 120.0 86.0 124.2 77.5 129.2 66.2 137.2 65.5 136.5 65.8 32.5 66.2 28.2 68.0 21.8 71.2 16.2 78.2 10.2 86.8 6.8 87.5 5.8 87.5 0.5 86.8 -0.2 7.0 -0.5 1.8 -0.2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet, premium, cinematic — a studio teaser that whispers
+   IDEA   a Renaissance construction drawing: compass arcs and ruled lines, with a chrome plate at the centre
+   PICTURE the winged rider: drawn in hairlines, then flashed into polished metal
+   COLOUR pure black, silver ink, one cool blue in the reflections
+   TYPE   Inter Tight 700 cut with an Instrument Serif italic; Montserrat wordmark
+   LAYOUT  centred stack on a construction grid: mark, headline, emblem, links */
+:root{
+  --bg:#000;--ink:#f1f1f1;--mute:#8a8a8a;
+  --guide:rgba(255,255,255,.075);--handle:#2f2f2f;--disc:#000;--dash:#2a2a2a;--btn:#111;
+  --glow:rgba(255,255,255,.075);
+  --frame:clamp(236px,min(40vh,78vw),420px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 "Inter Tight",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid #9aa7ff;outline-offset:3px}
+
+.page{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;isolation:isolate}
+.page::before{content:"";position:absolute;inset:auto -20% -38% -20%;height:78%;z-index:-2;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 60%,var(--glow),transparent 72%)}
+
+/* construction grid */
+.grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.grid *{fill:none;stroke:rgba(255,255,255,.065);stroke-width:1;vector-effect:non-scaling-stroke}
+.grid .f{stroke:rgba(255,255,255,.045)}
+.grid .m{stroke:rgba(255,255,255,.32)}
+.grid .k{stroke:rgba(255,255,255,.16)}
+.grid .s{stroke:rgba(228,232,255,.38);stroke-width:1.1;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 2px rgba(180,192,255,.3))}
+
+/* wordmark: caps exactly as tall as the HH mark */
+.mark{--ws:clamp(17px,1.9vw,24px);position:relative;z-index:6;justify-self:center;display:flex;align-items:center;gap:calc(var(--ws)*.6);
+  margin-top:clamp(24px,4.2vh,40px);padding:10px 16px;background:var(--bg)}
+.mark svg{height:calc(var(--ws)*.9);width:auto;fill:#f1f1f1;display:block}
+.mark span{font:600 var(--ws)/1.05 Montserrat,"Inter Tight",sans-serif;letter-spacing:.1em;margin-right:-.1em;text-transform:uppercase;color:#f1f1f1;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px clamp(26px,4.6vh,52px)}
+h1{margin:clamp(18px,3.8vh,40px) 0 clamp(30px,6.2vh,62px);max-width:15.5em;text-align:center;font-weight:400;letter-spacing:-.045em;line-height:1.02;
+  font-size:clamp(30px,3.5vw,54px);text-wrap:balance;position:relative;z-index:2;color:var(--ink)}
+h1 .w{display:inline-block;padding-bottom:.06em;opacity:0;filter:blur(12px);transform:translateY(10px);
+  transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*70ms)}
+h1 .serif{font:400 1.14em/0.9 "Instrument Serif",Georgia,"Times New Roman",serif;letter-spacing:-.01em;padding:0 .04em}
+h1 .serif em{font-style:italic}
+.reg{font-size:.42em;letter-spacing:0;vertical-align:top;position:relative;top:-.15em;margin-left:.12em}
+.s-title h1 .w{opacity:1;filter:blur(0);transform:none}
+
+.stage{position:relative;width:var(--frame);height:var(--frame);flex:none}
+.guides{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gh{position:absolute;left:50%;height:1px;width:min(1510px,calc(100vw - 40px));margin-left:calc(min(1510px,calc(100vw - 40px))/-2);
+  background:linear-gradient(90deg,transparent,var(--guide) 14%,var(--guide) 86%,transparent);transform:scaleX(0);transition:transform 1.3s var(--ease)}
+.gh.t{top:-.5px}.gh.b{bottom:-.5px}
+.gh::after{content:"";position:absolute;top:-1px;left:0;width:240px;height:3px;margin-left:-120px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(190,198,255,.35) 45%,transparent);
+  transform:translateX(var(--gx,-400px));opacity:var(--go,0)}
+.gh::before{content:"";position:absolute;top:-24px;left:0;width:90px;height:49px;margin-left:-45px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(200,206,255,.16),transparent);transform:translateX(var(--gx,-400px));opacity:var(--go,0)}
+.gv{position:absolute;top:-100vh;bottom:-100vh;width:1px;background:linear-gradient(180deg,transparent,var(--guide) 25%,var(--guide) 75%,transparent);
+  transform:scaleY(0);transition:transform 1.5s var(--ease)}
+.gv.l{left:-.5px}.gv.r{right:-.5px}
+.hd{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border:1px solid var(--handle);background:var(--bg);opacity:0;transition:opacity .6s .5s}
+.s-frame .gh{transform:scaleX(1)}.s-frame .gv{transform:scaleY(1)}.s-frame .hd{opacity:1}
+
+.frame{position:absolute;inset:0;z-index:1}
+.disc{position:absolute;inset:0;border-radius:50%;background:var(--disc);border:1px dashed var(--dash);opacity:0;transform:scale(.96);
+  transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.s-frame .disc{opacity:1;transform:none}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .45s ease}
+.lines path{fill:none;stroke:#8c8c8c;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.75;vector-effect:non-scaling-stroke}
+.lines.out{opacity:0}
+.no-gl .lines{opacity:1!important}
+.no-gl .lines path{stroke:#d8d8d8;opacity:.9}
+
+/* bottom: links + access */
+.bottom{position:relative;z-index:2;margin-top:clamp(30px,6.2vh,62px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px clamp(20px,2.6vw,34px);
+  padding:6px 12px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(16px,2.2vw,30px);margin:0;padding:0;list-style:none}
+.links a{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:10px 2px;font-weight:600;font-size:16px;letter-spacing:-.02em;color:var(--ink);cursor:pointer}
+.links a sup{font:400 14px/1 "Instrument Serif",Georgia,serif;color:var(--mute);letter-spacing:0;top:0}
+.links a::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.links a[aria-current]{color:var(--ink)}
+.links a[aria-current] sup{color:var(--ink)}
+
+.glow{position:relative;height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--btn);color:var(--ink);border-radius:2px;border:0;cursor:pointer;
+  padding:0 16px 0 8px;font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s var(--ease)}
+.glow:active{transform:scale(.97)}
+.glow::before{content:"";position:absolute;inset:-2px;border-radius:4px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--a,0deg),#9e93ff,#e4e0ff,#7f8cff,#c9c2ff,#9e93ff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 6s linear infinite}
+.glow::after{content:"";position:absolute;inset:-2px;border-radius:4px;box-shadow:0 0 16px rgba(150,135,255,.38);pointer-events:none;transition:box-shadow .3s}
+.glow:hover::after{box-shadow:0 0 22px rgba(150,135,255,.55)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.lock{width:28px;height:28px;flex:none;border-radius:50%;background:#000;border:1px solid #2a2a2a;display:grid;place-items:center}
+.lock svg{width:14px;height:14px;fill:none;stroke:#e8e8e8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.soon .lock svg{animation:jiggle .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes jiggle{20%,60%{transform:rotate(-12deg)}40%,80%{transform:rotate(12deg)}}
+.lbl{display:grid;overflow:hidden}
+.lbl span{grid-area:1/1;text-align:center;transition:transform .5s var(--ease),opacity .4s,filter .5s}
+.lbl .b{transform:translateY(110%);opacity:0;filter:blur(4px)}
+.soon .lbl .a{transform:translateY(-110%);opacity:0;filter:blur(4px)}
+.soon .lbl .b{transform:none;opacity:1;filter:none}
+.arr{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,width .4s var(--ease),margin .4s var(--ease)}
+.soon .arr{opacity:0;width:0;margin-left:-10px}
+
+/* reveal of the chrome-free UI */
+.ui{opacity:0;transform:translateY(8px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.s-ui .ui{opacity:1;transform:none}
+.s-ui .ui.d2{transition-delay:.15s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:640px){
+  h1{font-size:clamp(28px,8.2vw,38px)}
+  .links a{font-size:15px}
+  .bottom{gap:6px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <svg class="grid" id="grid" aria-hidden="true"></svg>
+  <header class="mark ui" aria-label="Hyfen Studio">
+    <svg viewBox="0 0 360 293" aria-hidden="true"><use href="#hh"/></svg>
+    <span>Hyfen Studio<sup class="reg">®</sup></span>
+  </header>
+
+  <main class="hero">
+    <h1 id="title"></h1>
+
+    <div class="stage" id="stage">
+      <div class="guides" aria-hidden="true">
+        <i class="gv l"></i><i class="gv r"></i><i class="gh t"></i><i class="gh b"></i>
+        <i class="hd" style="left:0;top:0"></i><i class="hd" style="left:100%;top:0"></i>
+        <i class="hd" style="left:0;top:100%"></i><i class="hd" style="left:100%;top:100%"></i>
+        <i class="hd" style="left:calc(50% - min(755px,50vw - 20px));top:0"></i><i class="hd" style="left:calc(50% + min(755px,50vw - 20px));top:0"></i>
+        <i class="hd" style="left:calc(50% - min(755px,50vw - 20px));top:100%"></i><i class="hd" style="left:calc(50% + min(755px,50vw - 20px));top:100%"></i>
+      </div>
+      <div class="frame">
+        <div class="disc"></div>
+        <canvas id="gl" aria-label="Chrome emblem of a winged rider on Pegasus. Click to replay." role="img"></canvas>
+        <svg class="lines" id="lines" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
+      </div>
+    </div>
+
+    <div class="bottom ui d2" id="bottom">
+      <nav aria-label="Primary">
+        <ul class="links" id="links"></ul>
+      </nav>
+      <button type="button" class="glow" id="accessBtn">
+        <span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+        <span class="lbl"><span class="a">Access site</span><span class="b" aria-hidden="true">Launching soon</span></span>
+        <svg class="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="hh" d="M0.5 0.8 1.0 6.5 2.0 7.5 6.8 9.0 12.0 12.0 17.8 18.0 21.0 25.5 22.2 34.5 22.0 259.8 20.0 269.0 15.8 276.5 10.5 281.0 3.0 284.0 0.8 285.5 0.5 291.0 1.2 292.2 86.2 292.5 87.2 292.0 87.8 288.5 87.2 285.2 77.5 281.0 71.8 276.0 68.8 271.2 66.2 263.5 65.5 250.0 65.5 210.2 67.2 197.0 70.5 185.8 77.5 170.8 83.0 162.5 89.8 154.2 103.2 141.8 116.5 133.0 129.5 126.8 143.2 121.8 157.2 118.8 158.8 118.8 159.5 119.5 159.5 257.8 157.8 267.5 155.2 273.2 153.8 275.5 148.2 280.5 138.0 285.0 137.5 286.0 137.5 290.2 138.2 292.2 223.0 292.5 224.2 291.5 224.0 285.2 214.0 280.8 210.8 278.2 207.8 274.8 205.0 269.8 202.8 260.5 202.8 120.2 203.5 119.2 212.5 120.8 225.8 124.8 241.0 131.8 250.0 137.0 256.2 141.5 266.2 150.0 276.5 161.5 284.0 173.0 289.2 184.0 292.5 194.5 294.5 206.0 294.5 260.5 292.5 269.0 290.0 274.0 284.0 280.2 273.2 285.2 272.8 286.2 273.0 291.8 274.2 292.5 357.0 292.5 359.2 291.5 359.0 285.5 348.0 280.0 344.2 276.5 341.8 273.0 339.8 268.5 338.0 258.0 338.0 32.2 339.8 22.8 342.0 18.0 346.2 13.2 349.5 10.8 352.8 9.0 357.2 7.8 359.5 5.2 359.5 1.8 358.5 -0.2 276.0 -0.5 273.8 -0.2 272.8 0.8 272.8 5.5 274.5 7.5 277.5 8.2 283.5 11.2 290.0 17.5 292.5 22.2 294.5 30.5 294.8 136.2 294.0 137.2 282.2 129.2 273.5 124.2 254.2 116.0 242.0 112.0 229.2 109.0 213.2 106.0 203.5 105.0 202.8 104.2 203.0 29.0 204.8 22.5 209.0 15.5 214.5 10.8 224.0 6.2 224.2 0.8 223.0 -0.5 139.8 -0.5 138.0 0.0 137.5 1.2 138.0 6.5 140.0 7.8 145.0 9.2 151.0 13.2 155.5 18.5 158.5 26.5 159.5 33.2 159.2 104.5 157.8 105.2 149.2 105.8 135.0 108.0 110.5 114.0 95.0 120.0 86.0 124.2 77.5 129.2 66.2 137.2 65.5 136.5 65.8 32.5 66.2 28.2 68.0 21.8 71.2 16.2 78.2 10.2 86.8 6.8 87.5 5.8 87.5 0.5 86.8 -0.2 7.0 -0.5 1.8 -0.2Z"/>
+</defs></svg>
+
+<script src="assets.js"></script>
+<script>
+{
+/* ───────── Edit these before going live ───────── */
+const CONFIG = {
+  headline: 'Hyfen is an [*Ex*perimental] Creative Studio for Emergent Tech',  // [word] = serif, *letters* = serif italic
+  links: { voice: '', growth: '', clips: '', site: '' }                         // add URLs when pages go live; empty → "Launching soon"
+};
+/* ──────────────────────────────────────────────── */
+
+const $ = s => document.querySelector(s);
+const body = document.body;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headline words */
+const esc = t => t.replace(/[<&>"]/g,'');
+const plain = CONFIG.headline.replace(/[\[\]*]/g,'');
+$('#title').setAttribute('aria-label', plain);
+$('#title').innerHTML = CONFIG.headline.split(' ').map((w,i)=>{
+  const serif = /^\[.*\]$/.test(w), core = serif ? w.slice(1,-1) : w;
+  const html = esc(core).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  return `<span class="w" style="--i:${i}" aria-hidden="true">${serif ? `<span class="serif">${html}</span>` : html}</span>`;
+}).join(' ');
+
+/* outline paths for the line-draw intro */
+const A = window.HY_ASSETS || {paths:[]};
+const linesEl = $('#lines');
+linesEl.innerHTML = A.paths.map(p=>`<path d="${p[0]}"/>`).join('');
+const pathEls = [...linesEl.querySelectorAll('path')];
+const pathLens = pathEls.map(p=>{ try{ return p.getTotalLength() }catch(e){ return 400 } });
+function drawLines(){
+  linesEl.classList.remove('out');
+  pathEls.forEach((p,i)=>{
+    const L = pathLens[i];
+    p.style.transition = 'none';
+    p.style.strokeDasharray = L + ' ' + L;
+    p.style.strokeDashoffset = L;
+  });
+  linesEl.getBoundingClientRect();
+  pathEls.forEach((p,i)=>{
+    const d = A.paths[i][1]/360*1050 + (i*37%11)*14;
+    p.style.transition = `stroke-dashoffset ${520+pathLens[i]*1.6}ms cubic-bezier(.45,.05,.3,1) ${d}ms`;
+    p.style.strokeDashoffset = 0;
+  });
+}
+
+/* ───────── WebGL chrome ───────── */
+const canvas = $('#gl');
+const S = { reveal:0, flash:0, corner:0, cflash:0, rx:0, ry:0, env:.4, px:0, py:0, tx:0, ty:0 };
+let gl = null, prog, U = {}, glReady = false, visible = true;
+const VS = `attribute vec2 p;varying vec2 vUv;void main(){vUv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
+const FS = `precision highp float;
+varying vec2 vUv;
+uniform sampler2D uN,uA,uR;
+uniform float uReveal,uFlash,uCorner,uCFlash,uEnv,uSweep,uT;
+uniform vec2 uRot,uPtr;
+mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}
+float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+vec3 env(vec3 r){
+  r=rotY(uEnv)*r;
+  float y=r.y, az=atan(r.x,r.z), ang=acos(clamp(r.z,-1.,1.));
+  vec3 c=vec3(.036,.04,.056)+vec3(.15)*ss(.2,1.4,ang);
+  c+=vec3(.45,.62,1.)*.17*ss(-.1,-.9,y);
+  c+=vec3(2.7)*exp(-(pow((az-.48)/.36,2.)+pow((y-.34)/.30,2.)));
+  c+=vec3(.9,.95,1.)*1.1*exp(-(pow((az+.35)/.22,2.)+pow((y+.42)/.16,2.)));
+  c+=vec3(.82,.9,1.)*1.25*ss(.20,.02,abs(az+.78))*ss(-.55,0.,y)*ss(.95,.5,y);
+  c+=vec3(1.6)*ss(.045,0.,abs(y+.12+.06*sin(az*3.)));
+  c+=vec3(1.8)*ss(1.05,1.55,ang);
+  c+=vec3(3.)*pow(max(y,0.),10.);
+  return c;
+}
+float band(vec2 p){float d=(p.x+p.y*.25)-uSweep;return exp(-d*d*9.);}
+float twinkle(vec2 suv,float th){float c=hash(floor(suv*300.));return step(th,c)*pow(max(0.,sin(uT*2.3+c*97.)),14.);}
+vec3 shade(vec3 R,vec3 N,vec3 V,float cav){
+  vec3 c=env(R);
+  vec3 L=normalize(vec3(uPtr.x*.9-.2,uPtr.y*-.7+.5,.75));
+  c+=vec3(1.)*pow(max(dot(R,L),0.),90.)*1.6;
+  c+=vec3(.55,.65,1.)*pow(1.-max(dot(N,V),0.),3.)*.22;
+  c*=vec3(.92,.955,1.04);
+  c*=mix(.07,1.,cav);
+  return c;
+}
+void main(){
+  vec2 p=vec2(vUv.x-.5,.5-vUv.y)*2.;
+  float F=4.2;
+  mat3 M=rotY(uRot.y)*rotX(uRot.x);
+  vec3 o=vec3(0.,0.,F), d=vec3(p,-F), n0=M*vec3(0.,0.,1.);
+  vec3 hit=o+(-dot(o,n0)/dot(d,n0))*d;
+  vec3 loc=hit*M;
+  vec2 uv=vec2(loc.x*.5+.5,.5-loc.y*.5);
+  vec4 col=vec4(0.);
+  float bnd=band(p);
+  if(uReveal>0.&&uv.x>0.&&uv.y>0.&&uv.x<1.&&uv.y<1.){
+    vec3 A=texture2D(uA,uv).rgb;
+    vec3 Rm=texture2D(uR,uv).rgb;
+    if(A.r>.003){
+      vec3 nt=texture2D(uN,uv).rgb*2.-1.;
+      vec3 N=normalize(M*vec3(nt.x,-nt.y,nt.z));
+      vec3 V=normalize(o-hit);
+      vec3 c=shade(reflect(-V,N),N,V,A.b);
+      float rim=Rm.r*bnd;
+      c+=vec3(1.,.99,1.05)*rim*7.5+vec3(1.)*step(.958,hash(floor(uv*300.)))*rim*10.+vec3(.95,.97,1.)*twinkle(uv,.93)*Rm.r*4.;
+      float vis=1.;
+      if(uReveal<1.){float nz=fbm(uv*4.5+1.7);vis=smoothstep(nz-.05,nz+.05,uReveal*1.35-.2);}
+      c=1.-exp(-c*1.3*(1.+uFlash*10.));
+      float a=A.r*vis;
+      col=vec4(c*a,a);
+    }
+    float g=Rm.g*(bnd*1.15+twinkle(uv,.97)*.25)*(1.-col.a);
+    col.rgb+=vec3(.84,.9,1.)*g; col.a+=g;
+  }
+  if(uCorner>0.){
+    vec3 B=texture2D(uA,vUv).rgb;
+    vec3 Rc=texture2D(uR,vUv).rgb;
+    if(B.g>.003){
+      vec3 nt=texture2D(uN,vUv).rgb*2.-1.;
+      vec3 N=normalize(vec3(nt.x,-nt.y,nt.z));
+      vec3 V=normalize(vec3(-p,F));
+      vec3 c=shade(reflect(-V,N),N,V,1.);
+      c+=vec3(1.,.99,1.05)*bnd*4.6+vec3(1.)*twinkle(vUv,.9)*2.6;
+      float nz=fbm(vUv*6.+4.);
+      float vis=smoothstep(nz-.07,nz+.07,uCorner*1.35-.2);
+      c=1.-exp(-c*1.3*(1.+uCFlash*7.));
+      float a=B.g*vis*(1.-col.a);
+      col.rgb+=c*a; col.a+=a;
+    }
+    float g=Rc.b*bnd*1.0*uCorner*(1.-col.a);
+    col.rgb+=vec3(.84,.9,1.)*g; col.a+=g;
+  }
+  gl_FragColor=col;
+}`;
+function initGL(){
+  try{
+    gl = canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});
+    if(!gl || !A.nrm) throw new Error('no webgl');
+    const sh = (t,src)=>{ const s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    ['uN','uA','uR','uReveal','uFlash','uCorner','uCFlash','uEnv','uSweep','uT','uRot','uPtr'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+    gl.uniform1i(U.uN,0); gl.uniform1i(U.uA,1); gl.uniform1i(U.uR,2);
+    gl.clearColor(0,0,0,0);
+    return Promise.all([tex(A.nrm,0),tex(A.aux,1),tex(A.rim,2)]).then(()=>{ glReady = true; });
+  }catch(err){
+    console.warn('Chrome emblem fallback:', err);
+    body.classList.add('no-gl'); return Promise.resolve();
+  }
+}
+function tex(src,unit){
+  return new Promise((res,rej)=>{
+    const img = new Image();
+    img.onload = ()=>{
+      gl.activeTexture(gl.TEXTURE0+unit);
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      res();
+    };
+    img.onerror = rej; img.src = src;
+  });
+}
+function resize(){
+  if(!gl) return;
+  const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, 2);
+  const w = Math.round(r.width*dpr), h = Math.round(r.height*dpr);
+  if(canvas.width!==w || canvas.height!==h){ canvas.width=w; canvas.height=h; gl.viewport(0,0,w,h); }
+}
+const ro = new ResizeObserver(resize); ro.observe(canvas);
+const io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }); io.observe(canvas);
+
+/* ───────── timeline ───────── */
+const clamp01 = x => Math.max(0,Math.min(1,x));
+const easeOut = x => 1-Math.pow(1-clamp01(x),3);
+let chromeT0 = 0, pageT0 = 0, introDone = false, sweepT0 = Infinity;
+const SWEEP = { every: 4000, dur: 2400 };   // a light pass every 4 s, 2.4 s to cross
+const stage = $('#stage'), ghEl = document.querySelector('.gh.t');
+let span = 1400, fw = 380, glintShown = false, lastPass = -1;
+function measure(){ span = ghEl.offsetWidth || 1400; fw = canvas.clientWidth || 380; }
+addEventListener('resize', measure);
+const T = { reveal:1850, revealDur:420, frame:2400, corner:2650, cornerDur:650, title:2850, ui:3300 };
+const later = (fn,ms) => setTimeout(fn,ms);
+function playChrome(){
+  chromeT0 = performance.now();
+  drawLines();
+  later(()=>linesEl.classList.add('out'), T.reveal+160);
+}
+function playPage(){
+  pageT0 = performance.now();
+  playChrome();
+  later(()=>{ body.classList.add('s-frame'); buildGrid(true); }, T.frame - 200);
+  later(()=>body.classList.add('s-title'), T.title);
+  later(()=>{ body.classList.add('s-ui'); introDone = true; sweepT0 = performance.now() + 700; }, T.ui);
+}
+function showFinal(){
+  linesEl.classList.add('out');
+  body.classList.add('s-frame','s-title','s-ui'); buildGrid(false);
+  chromeT0 = pageT0 = performance.now() - 10000; introDone = true; sweepT0 = performance.now() + 600;
+}
+
+/* pointer → tilt + shine */
+addEventListener('pointermove', e=>{
+  const r = canvas.getBoundingClientRect();
+  S.tx = Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth/2)));
+  S.ty = Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(innerHeight/2)));
+},{passive:true});
+document.addEventListener('pointerleave',()=>{ S.tx=0; S.ty=0; });
+
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!glReady || !visible || document.hidden) return;
+  const tc = now - chromeT0, tp = now - pageT0, t = now/1000;
+  S.reveal = easeOut((tc-T.reveal)/T.revealDur);
+  S.flash = tc < T.reveal ? 0 : Math.exp(-(tc-T.reveal)/170);
+  S.corner = easeOut((tp-T.corner)/T.cornerDur);
+  S.cflash = tp < T.corner ? 0 : Math.exp(-(tp-T.corner)/260);
+  const k = reduce ? 1 : .06;
+  S.px += (S.tx-S.px)*k; S.py += (S.ty-S.py)*k;
+  const sway = reduce ? 0 : 1;
+  const ry = sway*(Math.sin(t*.55)*.2) + S.px*.28;
+  const rx = sway*(Math.sin(t*.41+1)*.08) + S.py*.16;
+  S.ry += (ry-S.ry)*.08; S.rx += (rx-S.rx)*.08;
+  S.env = .3 + sway*Math.sin(t*.23)*.75 + S.px*.55;
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U.uReveal,S.reveal); gl.uniform1f(U.uFlash,S.flash);
+  gl.uniform1f(U.uCorner,S.corner); gl.uniform1f(U.uCFlash,S.cflash);
+  let sweep = 99;
+  const cyc = now - sweepT0;
+  if(!reduce && cyc >= 0){
+    const k = (cyc % SWEEP.every) / SWEEP.dur;
+    const idx = Math.floor(cyc / SWEEP.every);
+    if(k < 1 && idx !== lastPass){ lastPass = idx; sparkGrid(); }
+    if(k < 1){
+      const u = 1 - 2*k, x = .6*u*u*u + .4*u;          // right → left, slower through the emblem
+      const xpx = x*span/2;
+      sweep = xpx/(fw/2);
+      stage.style.setProperty('--gx', (span/2 + xpx).toFixed(1)+'px');
+      stage.style.setProperty('--go', Math.sqrt(Math.sin(Math.PI*k)).toFixed(3));
+      glintShown = true;
+    } else if(glintShown){ stage.style.setProperty('--go', 0); glintShown = false; }
+  }
+  gl.uniform1f(U.uSweep,sweep); gl.uniform1f(U.uT, reduce ? 0 : t);
+  gl.uniform1f(U.uEnv,S.env); gl.uniform2f(U.uRot,S.rx,S.ry); gl.uniform2f(U.uPtr,S.px,S.py);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+
+canvas.addEventListener('click',()=>{ if(introDone && glReady && !reduce){ playChrome(); } });
+
+/* ───────── links + access ───────── */
+const LINKS = [['Voice','I',CONFIG.links.voice],['Growth','II',CONFIG.links.growth],['Clips','III',CONFIG.links.clips]];
+$('#links').innerHTML = LINKS.map(([t,n,u,cur])=>
+  `<li><a href="${u||'#'}"${cur?' aria-current="page"':''}${!u?' data-soon':''}>${t}<sup>${n}</sup></a></li>`).join('');
+const accessBtn = $('#accessBtn'), live = $('#live');
+let soonTimer = 0;
+function shimmerNow(){
+  const now = performance.now(), cyc = now - sweepT0;
+  if(cyc >= 0 && (cyc % SWEEP.every) < SWEEP.dur) return;   // a pass is already running
+  sweepT0 = now;
+}
+function launchingSoon(){
+  accessBtn.classList.remove('soon'); void accessBtn.offsetWidth; accessBtn.classList.add('soon');
+  live.textContent = 'Launching soon';
+  shimmerNow();
+  clearTimeout(soonTimer);
+  soonTimer = setTimeout(()=>{ accessBtn.classList.remove('soon'); live.textContent = ''; }, 2800);
+}
+accessBtn.addEventListener('click', ()=>{ if(CONFIG.links.site) location.href = CONFIG.links.site; else launchingSoon(); });
+$('#links').addEventListener('click', e=>{
+  const a = e.target.closest('a'); if(!a) return;
+  if(a.hasAttribute('aria-current')){ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); return; }
+  if(a.hasAttribute('data-soon')){ e.preventDefault(); launchingSoon(); }
+});
+
+/* ───────── construction grid ───────── */
+const gridEl = $('#grid'), pageEl = $('#page');
+let gridBuilt = false;
+function buildGrid(animate){
+  const pr = pageEl.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  const tr = $('#title').getBoundingClientRect(), br = $('#bottom').getBoundingClientRect();
+  const W = pr.width, H = pr.height, r1 = v => Math.round(v*10)/10;
+  const cx = sr.left - pr.left + sr.width/2, cy = sr.top - pr.top + sr.height/2, h = sr.width/2;
+  const g = Math.min(h*1.618, W/2 - 24), top = tr.top - pr.top - 26, bot = br.bottom - pr.top + 22, D = Math.max(W,H)*1.5;
+  const out = [];
+  const L = (x1,y1,x2,y2,c='') => out.push(`<line class="${c}" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`);
+  const C = (x,y,r,c='') => out.push(`<circle class="${c}" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/>`);
+  const M = (x,y) => out.push(`<path class="m" d="M${r1(x-7)} ${r1(y)}H${r1(x+7)}M${r1(x)} ${r1(y-7)}V${r1(y+7)}"/>`, `<circle class="k" cx="${r1(x)}" cy="${r1(y)}" r="3.5"/>`);
+  L(cx,0,cx,H,'p'); L(W,cy,0,cy,'p');                         // centre cross (spark paths marked p)
+  L(cx-g,0,cx-g,H,'p'); L(cx+g,0,cx+g,H,'p');                   // golden verticals
+  L(cx+g+48,top,cx-g-48,top,'p'); L(cx+g+48,bot,cx-g-48,bot,'p'); // box around the content
+  L(cx+D,cy+D,cx-D,cy-D,'f p'); L(cx+D,cy-D,cx-D,cy+D,'f p');   // diagonals through the centre
+  L(cx+g,bot,cx-g,top,'f p'); L(cx+g,top,cx-g,bot,'f p');       // diagonals of the box
+  C(cx,cy,h*Math.SQRT2,'p'); C(cx,cy,g,'f p');                  // circumscribed + golden circle
+  C(cx-h,cy-h,2*h,'f p'); C(cx+h,cy+h,2*h,'f p');               // compass arcs from opposite corners
+  M(cx-g,top); M(cx+g,bot); M(cx-g,cy-h); M(cx+g,cy+h);         // registration marks
+  out.push(`<path class="k" d="M${r1(cx+g-22)} ${r1(top)}V${r1(top+22)}M${r1(cx-g+22)} ${r1(bot)}V${r1(bot-22)}"/>`);
+  const sparks = out.filter(t => / class="[^"]*\bp\b/.test(t)).map(t => t.replace(/ class="[^"]*"/,' class="s"'));
+  gridEl.setAttribute('viewBox', `0 0 ${r1(W)} ${r1(H)}`);
+  gridEl.innerHTML = out.join('') + sparks.join('');
+  gridBuilt = true;
+  if(!animate) return;
+  [...gridEl.children].filter(el=>!el.classList.contains('s')).forEach((el,i)=>{
+    let len = 1000; try{ len = el.getTotalLength(); }catch(e){}
+    el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
+    el.getBoundingClientRect();
+    el.style.transition = `stroke-dashoffset ${1.4 + (i%5)*.18}s cubic-bezier(.6,.05,.25,1) ${i*55}ms`;
+    el.style.strokeDashoffset = 0;
+  });
+}
+function sparkGrid(){
+  if(!gridBuilt || reduce || !Element.prototype.animate) return;
+  const W = gridEl.viewBox.baseVal ? gridEl.viewBox.baseVal.width : 1400;
+  gridEl.querySelectorAll('.s').forEach((el,i)=>{
+    let len = 1000; try{ len = el.getTotalLength(); }catch(e){}
+    const dash = 70 + (i%3)*30;
+    el.style.strokeDasharray = `${dash} ${len + dash}`;
+    const dur = Math.min(3400, 1500 + len/W*900), delay = (i*137)%420;
+    el.animate([
+      { strokeDashoffset: `${dash}px`, opacity: 0 },
+      { opacity: 1, offset: .12 },
+      { opacity: 1, offset: .82 },
+      { strokeDashoffset: `${-len}px`, opacity: 0 }
+    ], { duration: dur, delay, easing: 'cubic-bezier(.45,.05,.35,1)' });
+  });
+}
+let gridRaf = 0;
+addEventListener('resize', ()=>{ if(!gridBuilt) return; cancelAnimationFrame(gridRaf); gridRaf = requestAnimationFrame(()=>buildGrid(false)); });
+
+/* ───────── go ───────── */
+requestAnimationFrame(frame);
+const fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1200))]) : Promise.resolve();
+Promise.all([initGL(), fontsReady]).then(()=>{ resize(); measure(); reduce ? showFinal() : setTimeout(playPage, 250); });
+}
+</script>
+</body>
+</html>
